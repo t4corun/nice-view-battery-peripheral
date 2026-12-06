@@ -2,9 +2,11 @@
 #include "output.h"
 #include "../assets/font.h"
 
-#define OFFSET_X 0
+// Drawn on the (pre-rotation) middle canvas: x maps to screen y and y maps to screen x,
+// counted from the right. This puts the icon centered, just above the layer name.
+#define OFFSET_X 23
 #define OFFSET_X_PERIPHERAL 44
-#define OFFSET_Y 0
+#define OFFSET_Y 85
 
 LV_IMG_DECLARE(bt);
 LV_IMG_DECLARE(bt_disconnected);

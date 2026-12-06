@@ -49,26 +49,19 @@ static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 
 // Draw
 
-static void draw_top(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 0);
-    draw_background(canvas, TOP_WIDTH);
-
-    draw_output_status(canvas, state);
-
-    rotate_canvas(canvas, TOP_WIDTH);
-}
-
 static void draw_middle(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 1);
+    lv_obj_t *canvas = lv_obj_get_child(widget, 0);
     draw_background(canvas, CANVAS_SIZE);
 
+    // Drawn first so the battery wins where the two touch
+    draw_output_status(canvas, state);
     draw_battery_status(canvas, state);
 
     rotate_canvas(canvas, CANVAS_SIZE);
 }
 
 static void draw_bottom(lv_obj_t *widget, const struct status_state *state) {
-    lv_obj_t *canvas = lv_obj_get_child(widget, 2);
+    lv_obj_t *canvas = lv_obj_get_child(widget, 1);
     draw_background(canvas, BOTTOM_SIZE);
 
     draw_layer_status(canvas, state);
@@ -196,7 +189,7 @@ static void set_output_status(struct zmk_widget_screen *widget,
     widget->state.connected_slot0 = state->connected_slot0;
     widget->state.connected_slot1 = state->connected_slot1;
 
-    draw_top(widget->obj, &widget->state);
+    draw_middle(widget->obj, &widget->state);
     draw_bottom(widget->obj, &widget->state);
 }
 
@@ -252,10 +245,7 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
     lv_obj_set_style_pad_all(widget->obj, 0, LV_PART_MAIN);
     lv_obj_set_style_border_width(widget->obj, 0, LV_PART_MAIN);
     lv_obj_set_scrollbar_mode(widget->obj, LV_SCROLLBAR_MODE_OFF);
-
-    lv_obj_t *top = lv_canvas_create(widget->obj);
-    lv_obj_align(top, LV_ALIGN_TOP_RIGHT, 0, 0);
-    lv_canvas_set_buffer(top, widget->cbuf, TOP_WIDTH, TOP_HEIGHT, CANVAS_COLOR_FORMAT);
+    lv_obj_set_style_bg_color(widget->obj, LVGL_BACKGROUND, LV_PART_MAIN);
 
     lv_obj_t *middle = lv_canvas_create(widget->obj);
     lv_obj_align(middle, LV_ALIGN_TOP_LEFT, 0, 0);

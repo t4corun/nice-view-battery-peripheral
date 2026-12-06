@@ -5,14 +5,9 @@
 
 #define CANVAS_SIZE 134
 #define BOTTOM_SIZE 68
-#define TOP_WIDTH   26
-#define TOP_HEIGHT  68
 #define CANVAS_COLOR_FORMAT LV_COLOR_FORMAT_L8
 #define CANVAS_BUF_SIZE                                                                            \
     LV_CANVAS_BUF_SIZE(CANVAS_SIZE, CANVAS_SIZE, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT),     \
-                       LV_DRAW_BUF_STRIDE_ALIGN)
-#define TOP_BUF_SIZE                                                                               \
-    LV_CANVAS_BUF_SIZE(TOP_WIDTH, TOP_HEIGHT, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT),        \
                        LV_DRAW_BUF_STRIDE_ALIGN)
 #define BOTTOM_BUF_SIZE                                                                            \
     LV_CANVAS_BUF_SIZE(BOTTOM_SIZE, BOTTOM_SIZE, LV_COLOR_FORMAT_GET_BPP(CANVAS_COLOR_FORMAT),     \
