@@ -52,8 +52,8 @@ static sys_slist_t widgets = SYS_SLIST_STATIC_INIT(&widgets);
 static void draw_top(lv_obj_t *widget) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
 
-    // Solid bar, already in screen orientation so no rotation is needed
-    lv_canvas_fill_bg(canvas, LVGL_FOREGROUND, LV_OPA_COVER);
+    // Match the screen background; already in screen orientation so no rotation is needed
+    lv_canvas_fill_bg(canvas, LVGL_BACKGROUND, LV_OPA_COVER);
 }
 
 static void draw_middle(lv_obj_t *widget, const struct status_state *state) {
